@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chique & Charme | Seu Salão de Beleza</title>
+    <!-- Carregamento do Tailwind CSS para estilização fácil -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones Lucide para um visual elegante -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Configuração de estilo Tailwind personalizada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'laranja-primario': '#FF7A00', // Laranja vibrante
+                        'laranja-escuro': '#CC6200',
+                        'fundo-escuro': '#0c0a09', // Stone-900
+                        'fundo-claro': '#f8fafc', // Slate-50
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                        pulseOrange: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(255, 122, 0, 0.6)' },
+                            '50%': { boxShadow: '0 0 0 15px rgba(255, 122, 0, 0)' },
+                        }
+                    },
+                    animation: {
+                        pulseOrange: 'pulseOrange 2.5s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilo base para animação ao rolar */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        /* Classe ativada quando o elemento está visível */
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Estilo para garantir a fonte Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="antialiased text-fundo-escuro">
+
+    <!-- Navbar Fixa -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-extrabold text-laranja-primario">
+                Chique & Charme
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#inicio" class="text-lg text-fundo-escuro hover:text-laranja-primario transition duration-300">Início</a>
+                <a href="#servicos" class="text-lg text-fundo-escuro hover:text-laranja-primario transition duration-300">Serviços</a>
+                <a href="#planos" class="text-lg text-fundo-escuro hover:text-laranja-primario transition duration-300">Planos</a>
+                <a href="#galeria" class="text-lg text-fundo-escuro hover:text-laranja-primario transition duration-300">Galeria</a>
+                <a href="#contato" class="text-lg text-fundo-escuro hover:text-laranja-primario transition duration-300">Contato</a>
+            </div>
+            <!-- Botão de Agendamento (Desktop) -->
+            <a href="#contato" class="hidden md:block">
+                <button class="bg-laranja-primario hover:bg-laranja-escuro text-white font-bold py-2 px-6 rounded-full transition duration-300 transform hover:scale-105 animation-pulseOrange">
+                    Agendar Agora
+                </button>
+            </a>
+            <!-- Menu mobile (ícone) -->
+            <button onclick="toggleMobileMenu(true)" class="md:hidden text-fundo-escuro hover:text-laranja-primario">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Menu Mobile Overlay (Implementação para Celulares) -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-fundo-escuro transition-transform duration-300 transform translate-x-full md:hidden">
+        <div class="p-6 h-full flex flex-col">
+            <!-- Botão Fechar -->
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-extrabold text-laranja-primario">Chique & Charme</div>
+                <button onclick="toggleMobileMenu(false)" class="text-white hover:text-laranja-primario">
+                    <i data-lucide="x" class="w-8 h-8"></i>
+                </button>
+            </div>
+            
+            <!-- Links de Navegação -->
+            <nav class="mt-12 flex flex-col space-y-8 text-center">
+                <a href="#inicio" onclick="toggleMobileMenu(false)" class="text-3xl text-white hover:text-laranja-primario transition duration-300 border-b border-white/10 pb-4">Início</a>
+                <a href="#servicos" onclick="toggleMobileMenu(false)" class="text-3xl text-white hover:text-laranja-primario transition duration-300 border-b border-white/10 pb-4">Serviços</a>
+                <a href="#planos" onclick="toggleMobileMenu(false)" class="text-3xl text-white hover:text-laranja-primario transition duration-300 border-b border-white/10 pb-4">Planos</a>
+                <a href="#galeria" onclick="toggleMobileMenu(false)" class="text-3xl text-white hover:text-laranja-primario transition duration-300 border-b border-white/10 pb-4">Galeria</a>
+                <a href="#contato" onclick="toggleMobileMenu(false)" class="text-3xl text-white hover:text-laranja-primario transition duration-300 border-b border-white/10 pb-4">Contato</a>
+            </nav>
+            
+            <!-- Botão de Agendamento Mobile (Fundo) -->
+            <div class="mt-auto pt-8">
+                 <a href="#contato" onclick="toggleMobileMenu(false)" class="block">
+                    <button class="w-full bg-laranja-primario hover:bg-laranja-escuro text-white text-lg font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105 animation-pulseOrange">
+                        Agendar Agora
+                    </button>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <main>
+        
+        <!-- Seção 1: Banner Principal (Hero) -->
+        <section id="inicio" class="relative bg-fundo-escuro h-[70vh] flex items-center justify-center overflow-hidden">
+            <!-- Imagem de fundo Atualizada -->
+            <img src="https://negociosdebeleza.beautyfair.com.br/wp-content/uploads/2023/03/tipos-de-cabeleireiros-1.png"
+                 alt="[Imagem de diferentes tipos de cabeleireiros e estilos de cabelo]"
+                 class="absolute inset-0 w-full h-full object-cover opacity-50"
+            >
+
+            <div class="relative z-10 text-center px-4">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-4 drop-shadow-lg">
+                    Transforme Seu Visual.
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-8 drop-shadow-md">
+                    Onde a arte encontra a beleza e o seu estilo é reinventado.
+                </p>
+                <!-- Botão Laranja Animado (Central) -->
+                <a href="#servicos">
+                    <button class="bg-laranja-primario hover:bg-laranja-escuro text-white text-xl font-bold py-4 px-10 rounded-full transition duration-300 transform hover:scale-105 animation-pulseOrange">
+                        Descubra Nossos Serviços
+                    </button>
+                </a>
+            </div>
+        </section>
+
+        <!-- Seção 2: Destaque de Serviços (Animada) -->
+        <section id="servicos" class="py-16 md:py-24 bg-fundo-claro">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="scroll-reveal text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-fundo-escuro mb-2">Nossos Serviços Exclusivos</h2>
+                    <p class="text-xl text-gray-500">Qualidade e inovação para o seu cabelo e bem-estar.</p>
+                </div>
+                
+                <!-- Layout responsivo: 1 coluna no celular, 3 no desktop -->
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="scroll-reveal p-6 bg-white shadow-xl rounded-xl border border-gray-100 hover:shadow-2xl transition duration-500">
+                        <i data-lucide="scissors" class="w-10 h-10 text-laranja-primario mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Corte e Estilo</h3>
+                        <p class="text-gray-600">Cortamos, modelamos e criamos estilos que refletem sua personalidade e as últimas tendências.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="scroll-reveal p-6 bg-white shadow-xl rounded-xl border border-gray-100 hover:shadow-2xl transition duration-500" style="transition-delay: 0.1s;">
+                        <i data-lucide="sparkles" class="w-10 h-10 text-laranja-primario mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Coloração Premium</h3>
+                        <p class="text-gray-600">Mechas, balayage, e tinturas com as melhores marcas para cores vibrantes e duradouras.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="scroll-reveal p-6 bg-white shadow-xl rounded-xl border border-gray-100 hover:shadow-2xl transition duration-500" style="transition-delay: 0.2s;">
+                        <i data-lucide="hand-heart" class="w-10 h-10 text-laranja-primario mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Tratamentos Capilares</h3>
+                        <p class="text-gray-600">Restauração profunda, cauterização e hidratações personalizadas para a saúde dos seus fios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOVA SEÇÃO: Planos de Corte (Pricing Table) -->
+        <section id="planos" class="py-16 md:py-24 bg-laranja-primario/5 border-t border-b border-laranja-primario/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="scroll-reveal text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-fundo-escuro mb-2">Planos de Corte Masculino e Feminino</h2>
+                    <p class="text-xl text-gray-600">Escolha o plano ideal para a sua rotina e seu bolso.</p>
+                </div>
+
+                <!-- Layout de Planos: 1 coluna no celular, 3 no desktop -->
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <!-- Plano 1: Básico (R$15) -->
+                    <div class="scroll-reveal bg-white p-8 rounded-xl shadow-2xl border-2 border-transparent hover:border-laranja-primario transition duration-500">
+                        <h3 class="text-3xl font-bold text-fundo-escuro mb-2">Plano Rápido</h3>
+                        <p class="text-lg text-gray-500 mb-6">Manutenção Simples</p>
+                        <div class="text-5xl font-extrabold mb-8 text-laranja-primario">
+                            R$ 15,00
+                            <span class="text-base font-normal text-gray-500 block">por serviço</span>
+                        </div>
+                        <ul class="space-y-4 text-left mb-8">
+                            <li class="flex items-center text-gray-700">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-laranja-primario shrink-0"></i> Corte de Máquina (Social/Degradê)
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-laranja-primario shrink-0"></i> Lavagem Simples (Pré-corte)
+                            </li>
+                            <li class="flex items-center text-gray-700 opacity-50">
+                                <i data-lucide="x" class="w-5 h-5 mr-3 text-gray-400 shrink-0"></i> Hidratação e Massagem
+                            </li>
+                        </ul>
+                        <a href="#contato">
+                            <button class="w-full bg-fundo-escuro hover:bg-stone-700 text-white font-bold py-3 rounded-full transition duration-300">
+                                Agendar R$15
+                            </button>
+                        </a>
+                    </div>
+                    
+                    <!-- Plano 2: Essencial (R$22) - Destaque -->
+                    <div class="scroll-reveal bg-white p-8 rounded-xl shadow-2xl border-2 border-laranja-primario ring-4 ring-laranja-primario/30 scale-[1.03] hover:scale-[1.05] transition duration-500" style="transition-delay: 0.1s;">
+                        <span class="inline-block bg-laranja-primario text-white text-xs font-semibold px-3 py-1 rounded-full mb-4 uppercase">Mais Popular</span>
+                        <h3 class="text-3xl font-bold text-fundo-escuro mb-2">Plano Essencial</h3>
+                        <p class="text-lg text-gray-500 mb-6">O Pacote Completo</p>
+                        <div class="text-5xl font-extrabold mb-8 text-laranja-primario">
+                            R$ 22,00
+                            <span class="text-base font-normal text-gray-500 block">por serviço</span>
+                        </div>
+                        <ul class="space-y-4 text-left mb-8">
+                            <li class="flex items-center text-gray-700">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-laranja-primario shrink-0"></i> Corte Clássico (Tesoura ou Máquina)
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-laranja-primario shrink-0"></i> Lavagem e Condicionamento
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-laranja-primario shrink-0"></i> Acabamento e Modelagem Simples
+                            </li>
+                        </ul>
+                        <a href="#contato">
+                            <button class="w-full bg-laranja-primario hover:bg-laranja-escuro text-white font-bold py-3 rounded-full transition duration-300 transform hover:scale-[1.01] animation-pulseOrange">
+                                Agendar R$22
+                            </button>
+                        </a>
+                    </div>
+
+                    <!-- Plano 3: Premium (R$30) -->
+                    <div class="scroll-reveal bg-white p-8 rounded-xl shadow-2xl border-2 border-transparent hover:border-laranja-primario transition duration-500" style="transition-delay: 0.2s;">
+                        <h3 class="text-3xl font-bold text-fundo-escuro mb-2">Plano Designer</h3>
+                        <p class="text-lg text-gray-500 mb-6">Estilo Personalizado</p>
+                        <div class="text-5xl font-extrabold mb-8 text-laranja-primario">
+                            R$ 30,00
+                            <span class="text-base font-normal text-gray-500 block">por serviço</span>
+                        </div>
+                        <ul class="space-y-4 text-left mb-8">
+                            <li class="flex items-center text-gray-700">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-laranja-primario shrink-0"></i> Corte e Consultoria de Estilo
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-laranja-primario shrink-0"></i> Lavagem Relaxante e Massagem Capilar
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-3 text-laranja-primario shrink-0"></i> Finalização Premium e Produtos Especiais
+                            </li>
+                        </ul>
+                        <a href="#contato">
+                            <button class="w-full bg-fundo-escuro hover:bg-stone-700 text-white font-bold py-3 rounded-full transition duration-300">
+                                Agendar R$30
+                            </button>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: Banner de Chamada (Animada) -->
+        <section class="py-16 bg-laranja-primario/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="scroll-reveal flex flex-col lg:flex-row items-center justify-between p-8 md:p-12 bg-white rounded-2xl shadow-2xl">
+                    <div class="lg:w-2/3 text-center lg:text-left mb-6 lg:mb-0">
+                        <h3 class="text-3xl md:text-4xl font-bold text-fundo-escuro mb-2">
+                            Ainda não conhece nosso espaço?
+                        </h3>
+                        <p class="text-lg text-gray-600">
+                            Uma experiência relaxante em um ambiente moderno e acolhedor espera por você.
+                        </p>
+                    </div>
+                    <div class="lg:w-1/3 flex justify-center lg:justify-end">
+                        <!-- Botão Laranja Secundário com efeito hover -->
+                        <a href="#contato">
+                            <button class="bg-fundo-escuro text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 hover:bg-laranja-escuro">
+                                Fazer um Tour Virtual
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 5: Galeria (Animada) -->
+        <section id="galeria" class="py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="scroll-reveal text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-fundo-escuro mb-2">Nossa Arte</h2>
+                    <p class="text-xl text-gray-500">Alguns de nossos trabalhos recentes. Inspire-se!</p>
+                </div>
+                
+                <!-- Layout responsivo: 2 colunas no celular, 4 no desktop -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Imagens da Galeria (Quatro exemplos com diferentes delays) -->
+                    <img class="scroll-reveal w-full h-48 object-cover rounded-lg shadow-md" 
+                         src="https://placehold.co/400x400/FF7A00/ffffff?text=Corte+Feminino" 
+                         alt="[Imagem de corte de cabelo feminino moderno]">
+                    <img class="scroll-reveal w-full h-48 object-cover rounded-lg shadow-md" 
+                         src="https://placehold.co/400x400/FF7A00/ffffff?text=Mechas+e+Cor" 
+                         alt="[Imagem de mechas e coloração]" style="transition-delay: 0.1s;">
+                    <img class="scroll-reveal w-full h-48 object-cover rounded-lg shadow-md" 
+                         src="https://placehold.co/400x400/FF7A00/ffffff?text=Barba+e+Estilo" 
+                         alt="[Imagem de corte de cabelo e barba masculino]" style="transition-delay: 0.2s;">
+                    <img class="scroll-reveal w-full h-48 object-cover rounded-lg shadow-md" 
+                         src="https://placehold.co/400x400/FF7A00/ffffff?text=Tratamento+Capilar" 
+                         alt="[Imagem de tratamento capilar]" style="transition-delay: 0.3s;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 6: Contato e Agendamento -->
+        <section id="contato" class="py-16 md:py-24 bg-fundo-escuro text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="scroll-reveal text-center mb-12">
+                    <h2 class="text-4xl font-extrabold mb-2">Agende Sua Visita</h2>
+                    <p class="text-xl text-gray-400">Entre em contato conosco e marque seu horário.</p>
+                </div>
+
+                <!-- Layout responsivo: Colunas empilhadas no celular e lado a lado no desktop -->
+                <div class="scroll-reveal flex flex-col lg:flex-row gap-12">
+                    <!-- Formulário de Contato -->
+                    <div class="lg:w-1/2 p-6 bg-stone-800 rounded-xl shadow-2xl">
+                        <form onsubmit="handleFormSubmit(event)">
+                            <div class="mb-4">
+                                <label for="nome" class="block text-sm font-medium text-gray-300">Seu Nome</label>
+                                <input type="text" id="nome" class="mt-1 block w-full p-3 border border-gray-600 rounded-md bg-stone-700 text-white focus:ring-laranja-primario focus:border-laranja-primario">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-sm font-medium text-gray-300">Email</label>
+                                <input type="email" id="email" class="mt-1 block w-full p-3 border border-gray-600 rounded-md bg-stone-700 text-white focus:ring-laranja-primario focus:border-laranja-primario">
+                            </div>
+                            <div class="mb-6">
+                                <label for="servico" class="block text-sm font-medium text-gray-300">Serviço Desejado</label>
+                                <select id="servico" class="mt-1 block w-full p-3 border border-gray-600 rounded-md bg-stone-700 text-white focus:ring-laranja-primario focus:border-laranja-primario">
+                                    <option>Corte e Estilo</option>
+                                    <option>Coloração</option>
+                                    <option>Tratamento Capilar</option>
+                                    <option>Plano Rápido (R$15)</option>
+                                    <option>Plano Essencial (R$22)</option>
+                                    <option>Plano Designer (R$30)</option>
+                                    <option>Outro</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-laranja-primario hover:bg-laranja-escuro text-white font-bold py-3 px-4 rounded-md transition duration-300 transform hover:scale-[1.01] animation-pulseOrange">
+                                Enviar Pedido de Agendamento
+                            </button>
+                            <!-- Mensagem de status do formulário (Sucesso/Erro) -->
+                            <div id="form-message" class="mt-4 text-center font-semibold hidden"></div>
+                        </form>
+                    </div>
+
+                    <!-- Informações de Contato -->
+                    <div class="lg:w-1/2 p-6 bg-stone-800 rounded-xl shadow-2xl">
+                        <h3 class="text-2xl font-bold mb-4 flex items-center"><i data-lucide="map-pin" class="w-6 h-6 mr-2 text-laranja-primario"></i> Nos Encontre</h3>
+                        <p class="mb-2 text-gray-300">Rua da Beleza, 123 - Centro</p>
+                        <p class="mb-4 text-gray-300">Belo Horizonte, MG</p>
+
+                        <h3 class="text-2xl font-bold mb-4 flex items-center"><i data-lucide="clock" class="w-6 h-6 mr-2 text-laranja-primario"></i> Horário de Funcionamento</h3>
+                        <p class="mb-2 text-gray-300">Segunda a Sexta: 9h00 às 19h00</p>
+                        <p class="mb-4 text-gray-300">Sábado: 9h00 às 17h00</p>
+
+                        <h3 class="text-2xl font-bold mb-4 flex items-center"><i data-lucide="phone" class="w-6 h-6 mr-2 text-laranja-primario"></i> Fale Conosco</h3>
+                        <p class="text-lg font-semibold text-laranja-primario">(31) 5555-5555</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-fundo-escuro/90 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Chique & Charme. Todos os direitos reservados.</p>
+            <div class="flex justify-center space-x-6 mt-4">
+                <a href="#" aria-label="Instagram" class="hover:text-laranja-primario transition duration-300"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                <a href="#" aria-label="Facebook" class="hover:text-laranja-primario transition duration-300"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                <a href="#" aria-label="WhatsApp" class="hover:text-laranja-primario transition duration-300"><i data-lucide="whatsapp" class="w-6 h-6"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para Firebase, Animações ao Rolar (Scroll Reveal) e Menu Mobile -->
+    <script type="module">
+        // Importações do Firebase SDK v11.6.1 (versões compatíveis com o ambiente)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // Variáveis globais para o estado do Firebase
+        let app, db, auth, userId;
+        // Variáveis globais do Canvas (MANDATÓRIO)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+
+        // Função de Inicialização do Firebase e Autenticação
+        async function initializeFirebase() {
+            if (Object.keys(firebaseConfig).length === 0 || !firebaseConfig.apiKey) {
+                console.warn("Firebase config is missing or invalid. Agendamento will not be persisted.");
+                return;
+            }
+
+            try {
+                // 1. Inicializa o App
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                // 2. Autenticação (usando token customizado ou anônimo)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                // Obtém o UID do usuário (autenticado ou anônimo)
+                userId = auth.currentUser?.uid || crypto.randomUUID();
+                console.log("Firebase e autenticação inicializados. User ID:", userId);
+
+            } catch (error) {
+                console.error("Erro ao inicializar Firebase ou fazer login:", error);
+            }
+        }
+        
+        // 1. Lógica de Animação ao Rolar (Scroll Reveal)
+        function setupScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1 
+            });
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+
+        // 2. Envio de Formulário (AGORA ENVIA PARA FIRESTORE)
+        window.handleFormSubmit = async function(event) {
+            event.preventDefault();
+            
+            const formMessage = document.getElementById('form-message');
+            // Limpa classes de cor antigas e mostra a mensagem de loading
+            formMessage.classList.remove('hidden', 'text-green-400', 'text-red-400');
+            formMessage.textContent = 'Enviando pedido de agendamento...';
+            formMessage.classList.add('text-yellow-400'); // Cor de aviso/loading
+
+            if (!db || !userId) {
+                formMessage.textContent = 'Erro: O sistema de agendamento não está pronto. Por favor, aguarde ou tente recarregar.';
+                formMessage.classList.remove('text-yellow-400');
+                formMessage.classList.add('text-red-400');
+                return;
+            }
+
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const servico = document.getElementById('servico').value;
+            
+            if (!nome || !email || !servico) {
+                formMessage.textContent = 'Por favor, preencha todos os campos obrigatórios.';
+                formMessage.classList.remove('text-yellow-400');
+                formMessage.classList.add('text-red-400');
+                // Esconder a mensagem após 5 segundos
+                setTimeout(() => { formMessage.classList.add('hidden'); }, 5000);
+                return;
+            }
+
+            const appointmentData = {
+                nome: nome,
+                email: email,
+                servico: servico,
+                data_envio: new Date().toISOString(),
+                status: 'Pendente',
+                userId: userId // ID do usuário que enviou
+            };
+
+            try {
+                // Salva na coleção privada do usuário: /artifacts/{appId}/users/{userId}/appointments
+                const path = `/artifacts/${appId}/users/${userId}/appointments`;
+                await addDoc(collection(db, path), appointmentData);
+
+                formMessage.textContent = 'Obrigado! Seu agendamento foi enviado com sucesso e será processado.';
+                formMessage.classList.remove('text-yellow-400', 'text-red-400');
+                formMessage.classList.add('text-green-400'); // Cor de sucesso
+                
+                // Reseta o formulário
+                const form = event.target.closest('form');
+                form.reset();
+
+            } catch (e) {
+                console.error("Erro ao adicionar agendamento: ", e);
+                formMessage.textContent = 'Erro grave ao enviar o agendamento. Verifique sua conexão ou tente mais tarde.';
+                formMessage.classList.remove('text-yellow-400');
+                formMessage.classList.add('text-red-400'); // Cor de erro
+            }
+
+            // Esconder a mensagem após 5 segundos
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // 3. Lógica do Menu Mobile
+        window.toggleMobileMenu = function(open) {
+            const menu = document.getElementById('mobile-menu');
+            if (open) {
+                menu.classList.remove('translate-x-full');
+                menu.classList.add('translate-x-0');
+            } else {
+                menu.classList.remove('translate-x-0');
+                menu.classList.add('translate-x-full');
+            }
+        }
+        
+        // 4. Inicialização principal (Executada ao carregar o módulo)
+        async function main() {
+            // Garante que o Firebase é inicializado primeiro
+            await initializeFirebase();
+            // Inicializa os ícones e animações
+            lucide.createIcons();
+            setupScrollReveal();
+        }
+        // Chamada da função principal para iniciar o aplicativo
+        main();
+
+    </script>
+</body>
+</html>
